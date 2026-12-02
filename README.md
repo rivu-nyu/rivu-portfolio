@@ -26,7 +26,7 @@ Open http://localhost:3000. For production use `npm run build` then `npm start`.
 - `components/Lab.jsx`: educational quantization calculator and synthetic attention visualizer.
 - `components/Twin.jsx`: chat UI and local demo responses.
 - `app/api/twin/route.js`: optional server-side LLM integration.
-- `public/resume.pdf`: original resume. Review personal contact details before publishing.
+- `public/Rivujit_Das_CV.pdf`: the CV, shown in a window over the page (or a new tab on phones), never downloaded.
 
 ## Enable live AI (optional)
 

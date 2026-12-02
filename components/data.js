@@ -51,14 +51,14 @@ export const papers = [
 ];
 
 export const projects = [
-  { title: 'JEPA World Model', org: 'New York University', course: 'Deep Learning, Prof. Yann LeCun', date: 'Jan – May 2025', status: '4th of 40 teams',
+  { title: 'JEPA World Model', org: 'New York University', course: 'Deep Learning, Prof. Yann LeCun', date: 'Jan – May 2025', status: '4th of 40 teams', links: [['Code', 'https://github.com/rivu-nyu/NYU-DL-Course-Competition']],
     summary: 'An action-conditioned JEPA world model, built in a team of three, that predicts future latent states from one starting frame and a sequence of actions, without reconstructing pixels.',
     points: [
       'Designed a dual-stream CNN encoder that processes the agent and the walls separately, and a GRU predictor unrolled on its own predictions in training and evaluation (1.9M parameters).',
       'Prevented representation collapse with VICReg at every predicted timestep, using one shared encoder for inputs and targets instead of a separate target network.',
       'Probed the latents for agent position with a 2-layer MLP: MSE 2.04 on familiar trajectories, rising 2.8–3.6× when the agent hit walls, met unseen wall positions or followed long expert rollouts.',
     ] },
-  { title: 'CuriosityWM: How Data Coverage Shapes World Models', org: 'New York University', course: 'Reinforcement Learning, Prof. Lerrel Pinto', date: 'Sep – Dec 2025', status: '78% PushT success',
+  { title: 'CuriosityWM: How Data Coverage Shapes World Models', org: 'New York University', course: 'Reinforcement Learning, Prof. Lerrel Pinto', date: 'Sep – Dec 2025', status: '78% PushT success', links: [['Project page', 'https://rivu-nyu.github.io/curiosity-wm/'], ['Code', 'https://github.com/rivu-nyu/curiosity-wm']],
     summary: 'Do world models need more experience, or the right experience? A study of how collected data shapes latent dynamics and planning in DINO-WM and DreamerV3.',
     points: [
       'Built a contact-aware online exploration pipeline that reaches 78% PushT planning success with no offline data, 2.2× a random-data baseline.',
@@ -111,7 +111,7 @@ export const skills = [
 export const hobbies = ['Birding', 'Hiking', 'Graphic and web design'];
 
 const plain = (x) => JSON.stringify(x);
-export const knowledge = `Rivujit Das is an AI researcher. Research interests: ${statement} Education: ${plain(education)} Research experience: ${plain(research.map(({ points, ...r }) => ({ ...r, points: points.map((p) => p[0]) })))} Publications: ${plain(papers.map(({ year, venue, title, doi, authors, note }) => ({ year, venue, title, doi, authors, note })))} Selected projects: ${plain(projects)} Industry experience: ${plain(experience)} Teaching assistant for: ${plain(teaching)} Achievements: ${plain(achievements)} Skills: ${plain(skills)} Hobbies: birding, hiking, graphic and web design. GitHub: DevRivu. LinkedIn: drivujit. Email: rd3681@nyu.edu.`;
+export const knowledge = `Rivujit Das is an AI researcher. Research interests: ${statement} Education: ${plain(education)} Research experience: ${plain(research.map(({ points, ...r }) => ({ ...r, points: points.map((p) => p[0]) })))} Publications: ${plain(papers.map(({ year, venue, title, doi, authors, note }) => ({ year, venue, title, doi, authors, note })))} Selected projects: ${plain(projects)} Industry experience: ${plain(experience)} Teaching assistant for: ${plain(teaching)} Achievements: ${plain(achievements)} Skills: ${plain(skills)} Hobbies: birding, hiking, graphic and web design. GitHub: rivu-nyu. LinkedIn: drivujit. Email: rd3681@nyu.edu.`;
 
 // Offline answers, used when no AI endpoint is configured. The best-scoring topic wins.
 const topics = [
@@ -129,7 +129,7 @@ const topics = [
   [/\b(awards?|achievements?|hackathon|qualcomm|scholarship|prizes?)\b/g, 'Top 3 of 40+ teams at the Qualcomm AI Hackathon (Dec 2025), 4th of 40 in the NYU Deep Learning Research Competition (May 2025), a merit-based transfer into Computer Science at IIEST (top 3 of cohort), and a Central Government of India Scholarship (2020–2024).'],
   [/\b(hobb\w*|birds?|birding|hik\w*|design|free time|fun)\b/g, 'Away from research, Rivujit goes birding and hiking, and does graphic and web design, this site included.'],
   [/\b(skills?|languages?|python|pytorch|java|frameworks?|tools?|stack|tech\w*)\b/g, 'Rivujit works in Python, C/C++17, Java, MATLAB and JavaScript, with PyTorch, TensorFlow, Keras, scikit-learn and XGBoost. Methods include interpretability, self-supervised learning, world models, multimodal transformers, LoRA/QLoRA and LLM quantization.'],
-  [/\b(contact|e-?mail|hire|hiring|reach|linkedin|github)\b/g, 'You can reach Rivujit at rd3681@nyu.edu, on LinkedIn at linkedin.com/in/drivujit, or on GitHub at github.com/DevRivu.'],
+  [/\b(contact|e-?mail|hire|hiring|reach|linkedin|github)\b/g, 'You can reach Rivujit at rd3681@nyu.edu, on LinkedIn at linkedin.com/in/drivujit, or on GitHub at github.com/rivu-nyu.'],
   [/\b(experience|jobs?|intern\w*|work(ed)?|career|compan\w*|research(ed)?|nyu)\b/g, 'Research: function vectors for in-context robot policies at NYU (2026–), multimodal news-bias work at IIEST (2023–24, ACM TKDD) and RSA side-channel analysis (2023). Industry: AI Engineer at Blue Flame Labs, and internships at Arya.ai, PwC and Presto Automation. Ask me about any one.'],
   [/\b(who|about|yourself|rivu|rivujit|hello|hi|hey)\b/g, 'I am the phoenix of this valley, an AI guide to the work of Rivujit Das, a researcher in interpretability and trustworthy AI.'],
 ];
