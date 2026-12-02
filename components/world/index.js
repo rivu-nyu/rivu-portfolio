@@ -199,7 +199,7 @@ export function createWorld(el, { reduced = false, onStop } = {}) {
     const lowK = smooth(0.04, 0.12, -mixN('sy')), dist = mixN('dist') * (1 + bk * 0.30) * lerp(1, lerp(0.74, 1.08, lowK), restK) * (tall ? (wet ? 1.15 : 1.75) : W / H < 1.2 ? 1.3 : 1);
     camPos.set(focus.x + Math.sin(ang) * dist, focus.y + (orbit ? smooth(0.1, 0.4, holdK) * (1 - away) * 5 : 0) + lerp(mixN('up'), STOPS[Math.round(P)].tag === 'isles' ? 0.2 : 1.1, restK) - cmy * 1.6, focus.z + Math.cos(ang) * dist);
     const floor = height(camPos.x, camPos.z) + 2.2; if (re.jolt > 0.02) { camPos.x += Math.sin(time * 47) * re.jolt * 0.45; camPos.y += Math.sin(time * 61) * re.jolt * 0.45; } camPos.y = wet ? Math.max(camPos.y, camPos.y > 0 && bird.pos.y > 3 ? 2.4 : -40) : Math.max(camPos.y, floor, 2); camera.position.copy(camPos); camera.lookAt(a.copy(focus));
-    const sx = tall ? 0 : sxRaw * (W / H < 1.2 ? 0.6 : 1), gorge = Math.max(0, 1 - Math.abs(P - at('labs')) / 0.62), sy = tall ? (wet || cross ? -0.04 : -0.26) : bk * 0.26 + mixN('sy') - lowK * restK * 0.05 + smooth(0, 0.55, gorge) * (1 - restK) * 0.09;
+    const sx = tall ? 0 : sxRaw * (W / H < 1.2 ? 0.6 : 1), gorge = Math.max(0, 1 - Math.abs(P - at('research-2')) / 0.62), sy = tall ? (wet || cross ? -0.04 : -0.26) : bk * 0.26 + mixN('sy') - lowK * restK * 0.05 + smooth(0, 0.55, gorge) * (1 - restK) * 0.09;
     camera.setViewOffset(W, H, -sx * W, -sy * H, W, H);
     trees.userData.lod(camPos.z); rocks.userData.lod(camPos.z); terrain.userData.lod(camPos.z);
     // above the clouds the valley is hidden, and far-off set pieces are skipped

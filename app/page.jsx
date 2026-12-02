@@ -2,8 +2,11 @@ import World from '../components/World';
 import Music from '../components/Music';
 import Lab from '../components/Lab';
 import Twin from '../components/Twin';
-import { scholar, education, interests, research, experience, papers, skills, teaching } from '../components/data';
-import { ArrowDown, ArrowUpRight, Flame, Github, Linkedin, Mail } from 'lucide-react';
+import { scholar, statement, education, research, papers, projects, experience, teaching, achievements, skills, hobbies } from '../components/data';
+import { ArrowDown, ArrowUpRight, Bird, Flame, Github, Linkedin, Mail, Mountain, PenTool } from 'lucide-react';
+
+const More = ({ children }) => <details className="more"><summary>More detail</summary><ul>{children}</ul></details>;
+const Stats = ({ list }) => <ul className="stats">{list.map(([v, label]) => <li key={label}><b>{v}</b><span>{label}</span></li>)}</ul>;
 
 const mark = (d) => <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={d} /></svg>;
 const profiles = [
@@ -19,7 +22,7 @@ export default function Home() {
       <header>
         <nav className="nav" aria-label="Main">
           <a className="brand" href="#home">rivu<span>.</span></a>
-          <div className="navlinks"><a href="#about">About</a><a href="#labs">Research</a><a href="#work">Work</a><a href="#research">Publications</a><a href="#skills">Skills</a><a href="#lab">Lab</a></div>
+          <div className="navlinks"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#ocean">Projects</a></div>
           <div className="navend"><Music /><a className="navcta" href="#twin"><Flame size={15} /> Ask the phoenix</a></div>
         </nav>
       </header>
@@ -28,7 +31,7 @@ export default function Home() {
         <section id="home" className="stop hero">
           <div className="herocopy">
             <h1>Rivujit Das</h1>
-            <p className="lead">AI researcher and engineer working across multimodal learning, LLM systems and efficient inference.</p>
+            <p className="lead">AI researcher working on interpretability and trustworthy AI: what language models and robot policies learn in context.</p>
             <div className="actions">
               <nav className="sigils" aria-label="Profiles">
                 {profiles.map(([label, href, icon]) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><i>{icon}</i><span>{label}</span></a>)}
@@ -39,64 +42,75 @@ export default function Home() {
 
         <section id="about" className="stop left">
           <div className="panel">
-            <h2>Curiosity is my constant</h2>
-            <p>My journey spans multimodal learning and robotics research at NYU, efficient LLM inference at Arya.ai, multilingual NLP at PwC and data engineering at Presto Automation.</p>
-            <a className="textlink" href="https://github.com/DevRivu" target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16} /></a>
-          </div>
-        </section>
-
-        <section id="education" className="stop right">
-          <div className="panel">
-            <h2>Education</h2>
-            <dl className="education">{education.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          </div>
-        </section>
-
-        <section id="labs" className="stop right">
-          <div className="stack">
-            <h2 className="onscene">Research experience</h2>
-            {research.map((e) => (
-              <article key={e.org} className="panel job">
-                <h3 className="longname">{e.org}</h3>
-                <p className="role">{e.role}{e.date && <span>{e.date}</span>}</p>
-                <ul>{e.points.map(([text, ...refs]) => <li key={text}>{text}{refs.map((n) => <a className="cite" key={n} href={`https://doi.org/${papers[n - 1].doi}`} target="_blank" rel="noreferrer" aria-label={`Reference ${n}: ${papers[n - 1].title}`}>[{n}]</a>)}</li>)}</ul>
-                {e.result && <p className="result">{e.result}</p>}
-                {!e.result && <p className="refs">{papers.map((p, i) => <a key={p.doi} href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer">[{i + 1}] {p.title.split(':')[0]}, {p.year}</a>)}</p>}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="work" className="stop left">
-          <div className="stack">
-            <h2 className="onscene">Professional experience</h2>
-            {experience.map((e) => (
-              <article key={e.org} className="panel job">
-                <div className="jobhead"><h3>{e.org}</h3><span>{e.date}</span></div>
-                <p className="role">{e.role}</p>
-                <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <p className="result">{e.result}</p>
-              </article>
-            ))}
-            <article className="panel job" id="teaching">
-              <div className="jobhead"><h3>Teaching experience</h3></div>
-              <p className="role">Teaching Assistant</p>
-              <dl className="teaching">{teaching.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><ul>{v.map((c) => <li key={c}>{c}</li>)}</ul></dd></div>)}</dl>
-            </article>
+            <h2>What I study</h2>
+            <p className="statement">{statement}</p>
+            <dl className="education">{education.map((e) => <div key={e.school}><dt>{e.school}</dt><dd>{e.degree} <span className="dot">·</span> {e.grade} <span className="dot">·</span> {e.date}</dd></div>)}</dl>
+            <a className="textlink" href="#research">See the research <ArrowDown size={16} /></a>
           </div>
         </section>
 
         <section id="research" className="stop right">
+          <div className="stack">
+            <h2 className="onscene">Research experience</h2>
+            {research.slice(0, 1).map((e) => (
+              <article key={e.title} className="panel job">
+                <p className="kicker">{e.org}<span>{e.date}</span></p>
+                <h3>{e.title}</h3>
+                <p className="role">Advisor: {e.advisor}</p>
+                <p className="summary">{e.summary}</p>
+                <Stats list={e.stats} />
+                {e.status && <p className="badge">{e.status}</p>}
+                <More>{e.points.map(([text, ...refs]) => <li key={text}>{text}{refs.map((n) => <a className="cite" key={n} href={`https://doi.org/${papers[n - 1].doi}`} target="_blank" rel="noreferrer" aria-label={`Reference ${n}: ${papers[n - 1].title}`}>[{n}]</a>)}</li>)}</More>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="research-2" className="stop right" aria-label="Research experience, continued">
+          <div className="stack">
+            {research.slice(1).map((e) => (
+              <article key={e.title} className="panel job">
+                <p className="kicker">{e.org}<span>{e.date}</span></p>
+                <h3>{e.title}</h3>
+                <p className="role">Advisor: {e.advisor}</p>
+                <p className="summary">{e.summary}</p>
+                <Stats list={e.stats} />
+                {e.status && <p className="badge">{e.status}</p>}
+                <More>{e.points.map(([text, ...refs]) => <li key={text}>{text}{refs.map((n) => <a className="cite" key={n} href={`https://doi.org/${papers[n - 1].doi}`} target="_blank" rel="noreferrer" aria-label={`Reference ${n}: ${papers[n - 1].title}`}>[{n}]</a>)}</li>)}</More>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="publications" className="stop left">
           <div className="panel pubs">
             <h2>Publications</h2>
-            {papers.map((p) => (
+            {papers.map((p, i) => (
               <article className="paper" key={p.title}>
-                <img src={p.image} alt={p.alt} width="1280" height="720" loading="lazy" decoding="async" />
-                <div>
-                  <h3>{p.title}</h3>
-                  <p><span className="year">{p.year}</span> {p.venue}</p>
-                  <a className="textlink" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" aria-label={`Read publication: ${p.title}`}>Read publication <ArrowUpRight size={15} /></a>
-                </div>
+                <figure>
+                  <a href={p.image} target="_blank" rel="noreferrer" aria-label={`Open the full figure from ${p.title}`}><img src={p.image} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></a>
+                  <figcaption>{p.fig}</figcaption>
+                </figure>
+                <h3><span className="num">[{i + 1}]</span> {p.title}</h3>
+                <p className="authors">{p.authors.map((a, k) => <span key={a}>{k > 0 && ', '}{a.startsWith('R. Das') ? <b>{a}</b> : a}</span>)}</p>
+                <p><span className="year">{p.year}</span> {p.venue}</p>
+                {p.note && <p className="badge">{p.note}</p>}
+                <a className="textlink" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" aria-label={`Read publication: ${p.title}`}>Read the paper <ArrowUpRight size={15} /></a>
+              </article>
+            ))}
+            <p className="muted footnote">* equal-contribution first authors. <a className="textlink" href={scholar} target="_blank" rel="noreferrer">Google Scholar <ArrowUpRight size={14} /></a></p>
+          </div>
+        </section>
+
+        <section id="work" className="stop right">
+          <div className="stack">
+            <h2 className="onscene">Industry experience</h2>
+            {experience.map((e) => (
+              <article key={e.org} className="panel job">
+                <div className="jobhead"><h3>{e.org}</h3><span>{e.date}</span></div>
+                <p className="role">{e.role}</p>
+                <p className="result">{e.result}</p>
+                <More>{e.points.map((p) => <li key={p}>{p}</li>)}</More>
               </article>
             ))}
           </div>
@@ -109,20 +123,47 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="cove" className="stop passage" aria-label="Glowing Cove" />
+        <section id="cove" className="stop passage right" aria-label="Glowing Cove">
+          <article className="panel job" id="teaching">
+            <h2>Teaching</h2>
+            <p className="role">Teaching Assistant</p>
+            <dl className="teaching">{teaching.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><ul>{v.map(([c, code, prof]) => <li key={code}><b>{c}</b> <span className="code">{code}</span><br /><span className="prof">{prof}</span></li>)}</ul></dd></div>)}</dl>
+          </article>
+        </section>
 
-        <section id="ocean" className="stop passage" aria-label="Evening Sea" />
+        <section id="ocean" className="stop passage left" aria-label="Evening Sea">
+          <div className="stack">
+            <h2 className="onscene">Selected projects</h2>
+            {projects.map((e) => (
+              <article key={e.title} className="panel job">
+                <p className="kicker">{e.org}<span>{e.date}</span></p>
+                <h3>{e.title}</h3>
+                <p className="role">{e.course}</p>
+                <p className="summary">{e.summary}</p>
+                <p className="badge">{e.status}</p>
+                <More>{e.points.map((p) => <li key={p}>{p}</li>)}</More>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <div className="breach" aria-hidden="true" />
 
-        <section id="reef" className="stop passage" aria-label="Whale Song" />
+        <section id="reef" className="stop passage right" aria-label="Whale Song">
+          <article className="panel job">
+            <h2>Achievements</h2>
+            <ul className="awards">{achievements.map(([what, detail, when]) => <li key={detail}><b>{what}</b><span>{detail}</span><time>{when}</time></li>)}</ul>
+          </article>
+        </section>
 
         <div className="climb" aria-hidden="true" />
 
         <section id="interests" className="stop left">
           <div className="panel">
-            <h2>What draws me in</h2>
-            <dl className="skills">{interests.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <h2>Off the clock</h2>
+            <p>When I am not reading attention heads, I am usually outdoors or designing something.</p>
+            <ul className="hobbies">{hobbies.map((h, i) => <li key={h}><i>{[<Bird key="b" />, <Mountain key="m" />, <PenTool key="p" />][i]}</i>{h}</li>)}</ul>
+            <p className="muted">This site is one of those designs.</p>
           </div>
         </section>
 

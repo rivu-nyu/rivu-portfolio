@@ -60,7 +60,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(20,13,12,.4);bac
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,2.6vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.28)}
 .panel h2{margin-bottom:18px}
 
-#about,#education,#research,#skills,#interests,#twin{scroll-margin-top:calc(-25svh - 72px)}
+#about,#research,#research-2,#publications,#work,#skills,#cove,#ocean,#reef,#interests,#twin{scroll-margin-top:calc(-25svh - 72px)}
 .low{scroll-margin-top:-24vh}
 
 /* room to climb into and sink out of the clouds */
@@ -96,7 +96,7 @@ dd{color:var(--soft)}
 .skills{margin-bottom:0}
 .skills dt{color:var(--gold)}
 .textlink{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-weight:500}
-#about .textlink{margin-top:20px}
+#about .textlink{margin-top:4px}
 .textlink:hover{text-decoration:underline;text-underline-offset:4px}
 
 .stack{display:grid;gap:34vh}
@@ -117,13 +117,20 @@ dd{color:var(--soft)}
 .metric small{font-size:.45em}
 
 .pubs h2{font-size:clamp(28px,2.8vw,40px);margin-bottom:6px}
-.paper{display:grid;grid-template-columns:168px 1fr;gap:18px;padding:18px 0}
+.paper{padding:20px 0 22px}
 .paper+.paper{border-top:1px solid var(--line)}
-.paper:last-child{padding-bottom:0}
-.paper img{width:100%;height:100%;min-height:150px;object-fit:cover;border-radius:9px}
-.paper h3{font-size:18px}
+.paper figure{margin:0 0 16px}
+.paper figure a{display:block;border-radius:10px;background:#fbf8f3;padding:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:box-shadow .25s,transform .25s}
+.paper figure a:hover{box-shadow:0 0 0 2px var(--gold),0 10px 30px rgba(0,0,0,.35);transform:translateY(-2px)}
+.paper img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+.paper figcaption{font-size:13px;line-height:1.45;color:var(--soft);margin-top:9px;font-style:italic}
+.paper h3{font-size:19px}
+.paper .num{color:var(--ember);font-family:var(--text-face),sans-serif;font-size:14px;font-weight:600;vertical-align:2px}
 .paper p{font-size:14px;line-height:1.45;margin:8px 0 10px}
+.paper .authors{margin:8px 0 4px}
+.authors b{color:var(--text)}
 .paper .textlink{font-size:15px}
+.footnote{padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .teaching{display:grid;gap:18px}
 .teaching dt{color:var(--text)}
 .teaching ul{margin-top:8px}
@@ -181,7 +188,7 @@ footer{padding:22px var(--gutter);display:flex;justify-content:space-between;gap
   .prompts{flex-wrap:nowrap;overflow-x:auto}
   .prompts button{white-space:nowrap}
   .contact{padding-bottom:10vh}
-  #about,#education,#research,#skills,#interests{scroll-margin-top:-14vh}
+  #about,#research,#research-2,#publications,#work,#skills,#cove,#ocean,#reef,#interests{scroll-margin-top:-14vh}
   #twin{scroll-margin-top:calc(-10svh - 72px)}
   #twin{justify-content:flex-end;padding-bottom:6vh;min-height:110svh}
 }
@@ -202,9 +209,46 @@ footer{padding:22px var(--gutter);display:flex;justify-content:space-between;gap
 .hero::before{content:'';position:absolute;z-index:0;left:0;bottom:0;width:min(760px,100%);height:70%;background:radial-gradient(ellipse at 18% 78%,rgba(14,9,7,.62),rgba(14,9,7,.34) 42%,transparent 72%);pointer-events:none}
 .hero{position:relative}
 .passage{min-height:170svh}
+.passage h2{margin-bottom:10px}
 .climb{height:190svh}
 #interests{min-height:520svh;justify-content:flex-start}
 #interests .panel{position:sticky;top:22vh}
 @media (prefers-reduced-motion:reduce){#interests{min-height:150svh}}
 #interests{min-height:600svh}
 .breach{height:120svh}
+
+/* résumé detail: the headline first, the rest one tap away */
+.statement{font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:var(--text)}
+.education dd{font-size:15px}
+.dot{color:var(--ember);margin:0 2px}
+.kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:8px}
+.kicker span{color:var(--soft);letter-spacing:.02em;text-transform:none;font-size:14px}
+.job h3+.role{margin-top:6px}
+.summary{color:var(--text)}
+.stats{list-style:none;padding:0!important;margin:18px 0 0;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px!important}
+.stats li{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:10px;background:rgba(255,235,215,.05);border:1px solid var(--line)}
+.stats b{font-family:var(--display),serif;font-weight:400;font-size:25px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;line-height:1.35;color:var(--soft)}
+.badge{display:inline-block;margin-top:14px;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:600;color:var(--gold);background:rgba(255,141,69,.13);border:1px solid rgba(255,141,69,.4)}
+.paper .badge{display:table;margin:2px 0 12px}
+.more{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:600}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.more[open] summary::before{transform:rotate(45deg)}
+.more summary:hover{color:#fff3e2}
+.more ul{margin-top:12px;font-size:15px}
+.job .result{margin-top:4px;padding-top:0;border-top:0;font-weight:500}
+.teaching li{line-height:1.45}
+.teaching b{font-weight:600;color:var(--text)}
+.code{font-size:12.5px;color:var(--ember);margin-left:4px;white-space:nowrap}
+.prof{font-size:14px}
+.awards{list-style:none;padding:0!important;margin-top:16px;gap:14px!important}
+.awards li{display:grid;grid-template-columns:1fr auto;gap:2px 14px}
+.awards b{color:var(--gold);font-weight:600}
+.awards span{grid-column:1;font-size:15px}
+.awards time{grid-column:2;grid-row:1;font-size:13px;color:var(--soft);white-space:nowrap}
+.hobbies{list-style:none;padding:0;margin:22px 0 18px;display:grid;gap:12px}
+.hobbies li{display:flex;align-items:center;gap:14px;font-size:18px;color:var(--text)}
+.hobbies i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--gold);background:radial-gradient(circle at 50% 120%,rgba(120,160,255,.35),rgba(20,24,44,.8) 70%);box-shadow:inset 0 0 0 1px rgba(190,210,255,.35)}
+.hobbies svg{width:21px;height:21px}

@@ -21,7 +21,8 @@ Open http://localhost:3000. For production use `npm run build` then `npm start`.
 - `components/world/stops.js`: one entry per section: camera angle, light, fog and colors.
 - `components/world/landscape.js`, `sky.js`, `phoenix.js`, `behaviour.js`, `waterfall.js`, `cherry.js`, `isles.js`, `fire.js`, `index.js`: terrain, sky, the bird, what it does (fly, land, rest actions), flames, camera.
 - `public/textures/`: CC0 scanned surfaces from Poly Haven (see CREDITS.txt).
-- `components/data.js`: professional history, publications and assistant knowledge.
+- `components/data.js`: everything from the PhD CV (research, publications, projects, industry, teaching, achievements, skills, hobbies) and the assistant knowledge.
+- `public/publications/`: figures taken from the two papers themselves (CANDOR architecture, ACM TKDD Fig. 9; fine-tuned GPT-2, FTC 2024 Fig. 3).
 - `components/Lab.jsx`: educational quantization calculator and synthetic attention visualizer.
 - `components/Twin.jsx`: chat UI and local demo responses.
 - `app/api/twin/route.js`: optional server-side LLM integration.

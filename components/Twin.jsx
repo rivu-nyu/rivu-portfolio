@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Flame } from 'lucide-react';
 import { localAnswer } from './data';
 
-const prompts = ['What did you research at NYU?', 'Tell me about LLM optimization', 'What are your publications?', 'How do I get in touch?'];
+const prompts = ['What are you researching now?', 'What are your publications?', 'Tell me about the world-model projects', 'How do I get in touch?'];
 const signal = (state, seconds) => window.dispatchEvent(new CustomEvent('phoenix', { detail: { state, seconds } }));
 
 export default function Twin() {
@@ -41,7 +41,7 @@ export default function Twin() {
   return (
     <div className={`oracle ${state}`}>
       <div className="messages" ref={log} tabIndex={0} aria-label="Conversation with the phoenix">
-        <p className="said">Ask, and I will answer in fire. I know Rivujit’s research, work and publications.</p>
+        <p className="said">Ask, and I will answer in fire. I know Rivujit’s research, publications, projects and work.</p>
         {messages.map((m, i) => {
           if (m.role === 'user') return <p key={i} className="asked">{m.text}</p>;
           const n = i === messages.length - 1 ? shown : m.text.length;

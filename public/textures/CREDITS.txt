@@ -5,3 +5,4 @@ Distant ranges (public/skies/peaks*, mesas*) and mountain relief (public/land): 
 Music: composed and synthesised in code for this site.
 Cave and limestone surfaces (karst*, lime*, crack_n): Poly Haven, CC0 (including rock_boulder_dry and rock_08).
 Cave, snow mountain, orca models: built procedurally for this site (public/models). Orca shapes were modelled from public-domain NOAA reference photographs; no image is used as a texture.
+Publication figures (public/publications): from the authors' own papers, ACM TKDD 20(3) 2026 (Fig. 9) and FTC 2024, Springer (Fig. 3).
